@@ -6,6 +6,10 @@
 
 const int MAX_ID = 99999;
 const int MIN_ID = 1;
+
+const double MIN_MARK = 0.0;
+const double MAX_MARK = 100.0;
+
 // Representation for a single student record.
 struct Student {
     int id = 0;
