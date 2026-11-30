@@ -149,12 +149,16 @@ void deleteStudent(std::vector<Student>& students) {
 void showClassStatistics(const std::vector<Student>& students) {
     // class average, highest, lowest, total
     double averageMarks = 0.0;
-    double highestMark = 0.0;
+    double highestMark;
     int indexHighestStudentMark;
-    double lowestMark = 100.0;
+    double lowestMark;
     int indexLowestStudentMark;
     int totalStudents = students.size();
     if (totalStudents != 0){
+        highestMark = calculateAverage(students[0]);
+        lowestMark = calculateAverage(students[0]);
+        indexHighestStudentMark = 0;
+        indexLowestStudentMark = 0;
             for(std::size_t i = 0; i < students.size(); i++){
             averageMarks += calculateAverage(students[i]);
         }
