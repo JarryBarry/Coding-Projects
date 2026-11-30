@@ -80,7 +80,7 @@ void addStudent(std::vector<Student>& students) {
         newStudent.subjects.push_back(readLine("Enter the name of subject " + std::to_string(i + 1) + ": "));
     }
     for (int i = 0; i < subjectAmount; i++) {
-        newStudent.marks.push_back(readNumber("Enter the mark for " + newStudent.subjects[i] + ": ", 0.0, 100.0));
+        newStudent.marks.push_back(readNumber("Enter the mark for " + newStudent.subjects[i] + ": ", MIN_MARK, MAX_MARK));
     }
 
     students.push_back(newStudent);
@@ -118,9 +118,9 @@ void updateStudentMarks(std::vector<Student>& students) {
         for(std::size_t i = 0; i < students[index].subjects.size(); i++){
             std::cout << i+1 << ". " << students[index].subjects[i] << "\n";
         }
-        int subjectSelection = readNumber("Select the subject's mark you'd like to edit, number selections 1. Example Subject: ", 
-        1, static_cast<int>(students[index].subjects.size()));
-        students[index].marks[subjectSelection-1] = readNumber("Enter the new mark: ", 0.0, 100.0);
+        int subjectSelection = readNumber("Select the subject number: ",
+    1, static_cast<int>(students[index].subjects.size()));
+        students[index].marks[subjectSelection-1] = readNumber("Enter the new mark: ", MIN_MARK, MAX_MARK);
         std::cout << "Updated Successfully.\n";
         displayStudent(students[index]);
     }else{
@@ -134,12 +134,12 @@ void deleteStudent(std::vector<Student>& students) {
     // find by ID, confirm, remove
     int index = findStudentIndex(students, readNumber("Enter the student's ID: ", MIN_ID, MAX_ID));
     if(index != -1){
-        if(readYesNo("Are you sure you want to delete?" + students[index].firstName + " " + students[index].surname + " ID: " +
-            std::to_string(students[index].id) + "Y/N, y/n")){
+    if(readYesNo("Are you sure you want to delete " + students[index].firstName + " " + students[index].surname +
+        " (ID: " + std::to_string(students[index].id) + ")? (y/n)")){
             students.erase(students.begin() + index);
-            std::cout << "Student has been removed";
+            std::cout << "Student has been removed.\n";
         }else{
-            std::cout << "Deletion cancelled";
+            std::cout << "Deletion cancelled\n";
         }
     }else{
         std::cout << "Student not found.\n";
