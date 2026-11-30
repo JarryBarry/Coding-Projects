@@ -1,9 +1,11 @@
 # Student Manager
 
+A console-based student management system in C++17. It manages student records in memory (add, view, search, update marks, delete, class statistics). Saving to a file is the second milestone and is not done yet.
+
 ## Build and run
 
 ```
-g++ -std=c++17 -Wall -Wextra *.cpp -o student_manager
+g++ -std=c++17 -Wall -Wextra -O2 *.cpp -o student_manager
 ./student_manager
 ```
 
@@ -11,11 +13,32 @@ g++ -std=c++17 -Wall -Wextra *.cpp -o student_manager
 
 | File | Purpose |
 |---|---|
-| `student.hpp` | `Student` struct and `MIN_ID` and `MAX_ID` |
+| `student.hpp` | `Student` struct and the range constants `MIN_ID`, `MAX_ID`, `MIN_MARK`, `MAX_MARK` |
 | `input_utils.hpp/.cpp` | Validated input helpers |
 | `student_manager.hpp/.cpp` | Menu and the six student operations |
 | `file_storage.hpp/.cpp` | Save/load (milestone 2) |
 | `main.cpp` | Load, menu loop, exit |
+
+**student.hpp**
+- `Student` (struct): `id`, `firstName`, `surname`, `age`, `subjects`, `marks`
+- `MIN_ID`, `MAX_ID`, `MIN_MARK`, `MAX_MARK`: valid ranges for input
+
+**input_utils.hpp / .cpp**
+- `readNumber<T>`: asks until the user enters a number in range (works for `int` and `double`)
+- `readLine`: asks until the user enters non-empty text, with spaces trimmed
+- `readYesNo`: asks until the user enters y or n
+- `handleClosedInput`: exits cleanly when the input ends (Ctrl+D)
+
+**student_manager.hpp / .cpp**
+- `findStudentIndex`: position of a student by ID, or -1
+- `calculateAverage`, `displayStudent`, `displayMenu`
+- `addStudent`, `viewAllStudents`, `searchStudent`
+- `updateStudentMarks`, `deleteStudent`, `showClassStatistics`
+
+**file_storage.hpp / .cpp**
+- `saveStudents`, `loadStudents`: stubs for milestone 2
+
+**main.cpp**: owns the `students` vector and runs the menu loop
 
 ## Acceptance checklist
 
@@ -32,7 +55,7 @@ g++ -std=c++17 -Wall -Wextra *.cpp -o student_manager
 - [ ] Data saved to a file
 - [ ] Data loaded on startup
 - [ ] Updates and deletions persist after restart
-- [ ] Program exits cleanly
+- [X] Program exits cleanly
 
 ## Build order
 
@@ -56,3 +79,9 @@ Compile, run and try to break the program after each step before moving on.
 - [ ] 11. `saveStudents` and `loadStudents`
 - [ ] 12. Decide in `main` when to load and when to save
       → test: add, update and delete, then restart and check everything persisted
+
+## Known limitations
+
+- Typing `5abc` where a number is expected is read as `5`; the rest of the line is ignored.
+- Each student has their own list of subjects (1 to 100), so averages compared across the class can come from different numbers of subjects.
+- Records are not saved between runs yet (milestone 2). Ending the input with Ctrl+D exits immediately, so revisit that once saving exists.
