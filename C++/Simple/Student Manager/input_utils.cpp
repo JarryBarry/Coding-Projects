@@ -4,6 +4,7 @@
 #include <cctype>
 #include <string>
 
+//handle end of input (CTRL + D)
 void handleClosedInput() {
     // TODO (milestone 2): exit() skips anything main() would do on the way out,
     // such as saving. Either save after every change, or throw an exception here
@@ -12,7 +13,6 @@ void handleClosedInput() {
     std::exit(0);
 }
 
-//TODO: handle end of input (CTRL + D)
 std::string readLine(const std::string& prompt) {
     //read a full line of text and reject empty input
     std::string input;
