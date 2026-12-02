@@ -107,7 +107,7 @@ main
 
 ## Acceptance checklist
 
-- [ ] Player has health, max health, attack, defence, potions, gold and an inventory
+- [X] Player has health, max health, attack, defence, potions, gold and an inventory
 - [ ] Several enemy types with different health, attack, defence and gold reward
 - [ ] Enemies behave differently because of their stats
 - [ ] In combat the player can attack, use a potion and try to flee
@@ -138,7 +138,7 @@ Compile, run and try to break the program after each step before moving on. Whil
       → test: invalid menu input, closed input, Quit (until `isPlayerAlive` is written the loop ends immediately)
 - [X] 3. `healPlayer`, `usePotion`
       → test: full health, no potions, healing capped at max health
-- [ ] 4. `itemTypeName`, `addItem`, `displayInventory`
+- [X] 4. `itemTypeName`, `addItem`, `displayInventory`
       → test: empty inventory, one item, several
 - [ ] 5. `displayShop`, `buyPotions`, `visitShop`
       → test: no gold, exactly enough gold, at `MAX_POTIONS` (give yourself gold in `createPlayer` temporarily)

@@ -47,13 +47,24 @@ bool usePotion([[maybe_unused]] Player& player) {
     return true;
 }
 
-void addItem([[maybe_unused]] Player& player, [[maybe_unused]] const Item& item) {
-    // TODO
+void addItem(Player& player, const Item& item) {
+    // adds an item to your inventory
+    player.inventory.push_back(item);
 }
 
-std::string itemTypeName([[maybe_unused]] ItemType type) {
-    // TODO: switch on type
-    return "";
+std::string itemTypeName(ItemType type) {
+    // switch on type
+    switch(type){
+        case ItemType::Treasure:
+            return "Treasure";
+        case ItemType::Weapon:
+            return "Weapon";
+        case ItemType::Armour:
+            return "Armour";
+        default:
+            return "Unknown Item? How'd you get this?...";
+
+    }
 }
 
 void displayPlayerStats([[maybe_unused]] const Player& player) {
@@ -65,5 +76,27 @@ void displayPlayerStats([[maybe_unused]] const Player& player) {
 }
 
 void displayInventory([[maybe_unused]] const Player& player) {
-    // TODO: numbered list (i + 1), handle an empty inventory
+    // numbered list (i + 1), handle an empty inventory
+    if(player.inventory.size() == 0){
+        std::cout << "You look at your inventory and feel a tear trickle down your face, with a faint murmer"
+            << " you curse the world for not giving you a starting item\n";
+    }else{
+        for(int i = 0; i < player.inventory.size(); i++){
+            const Item& item = player.inventory[i];
+
+            std::cout << "Item " << i + 1 << ": " << item.name << "\n"
+                    << "Item Type: " << itemTypeName(item.type) << "\n";
+            switch (item.type) {
+                case ItemType::Treasure:
+                    std::cout << "Value in Gold: " << item.value << "\n";
+                    break;
+                case ItemType::Weapon:
+                    std::cout << "Attack Points: " << item.value << "\n";
+                    break;
+                case ItemType::Armour:
+                    std::cout << "Defence Points: " << item.value << "\n";
+                    break;
+            }
+        }
+    }
 }

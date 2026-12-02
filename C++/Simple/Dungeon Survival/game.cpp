@@ -4,7 +4,8 @@
 
 void displayTitle() {
     // display game title
-    std::cout << "Dungeon Survival - A Text based RPG Roguelike\n";
+    std::cout << "Dungeon Survival\n";
+    std::cout << "A Text-Based Roguelike: Collect and Stack Items\n";
 }
 
 void displayMainMenu() {
