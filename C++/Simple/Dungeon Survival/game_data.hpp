@@ -49,14 +49,15 @@ const int HEAVY_DAMAGE_PERCENT = 150;
 const int DEFEND_MIN_DEFENCE = 6;       // armoured enemies sometimes brace
 const int DEFEND_CHANCE = 25;
 
-enum class ItemType { Treasure, Weapon, Armour };
+enum class ItemType { Treasure, Weapon, Armour, Pouch };
 
 enum class EnemyType { Goblin, Skeleton, Orc, Troll };
 
-// Something the player picked up. value = gold worth (treasure) or stat bonus (weapon, armour)
+// Something the player picked up. value = gold worth (treasure), stat bonus (weapon, armour), or potion slots (pouch)
 struct Item {
     std::string name;
     ItemType type = ItemType::Treasure;
+    int quantity = 1;
     int value = 0;
 };
 
@@ -67,6 +68,7 @@ struct Player {
     int attack = 0;
     int defence = 0;
     int potions = 0;
+    int maxPotions = MAX_POTIONS;
     int gold = 0;
     std::vector<Item> inventory{};
 };

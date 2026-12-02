@@ -25,12 +25,27 @@ void awardVictory([[maybe_unused]] Player& player, [[maybe_unused]] GameStats& s
 }
 
 Item rollLoot() {
-    // TODO: a small vector of possible items, pick one with rollRange
-    return Item{};
+    std::vector<Item> lootItems = {
+        {"Gold Ring", ItemType::Treasure, 1, 10},
+        {"Iron Sword", ItemType::Weapon, 1, 3},
+        {"Leather Armour", ItemType::Armour, 1, 2},
+        {"Pouch", ItemType::Pouch, 1, 1}
+    };
+
+    int index = rollRange(0, static_cast<int>(lootItems.size()) - 1);
+    return lootItems[index];
 }
 
-void handleLoot([[maybe_unused]] Player& player, [[maybe_unused]] GameStats& stats) {
-    // TODO
+void handleLoot(Player& player, GameStats& stats) {
+    Item item = rollLoot();
+    addItem(player, item);
+    stats.itemsFound++;
+
+    std::cout << "You found " << item.name << ".\n";
+    if (item.type == ItemType::Pouch) {
+        std::cout << "It increases your potion capacity to "
+                  << player.maxPotions << ".\n";
+    }
 }
 
 void handleHealingSpring([[maybe_unused]] Player& player) {
