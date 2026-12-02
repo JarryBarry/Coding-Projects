@@ -134,9 +134,9 @@ Compile, run and try to break the program after each step before moving on. Whil
 
 - [X] 1. `seedRandom`, `rollRange`, `rollChance`
       → test: a temporary loop in `main` printing 20 rolls of `rollRange(1, 6)` and `rollChance(50)`
-- [ ] 2. `createPlayer`, `isPlayerAlive`, `displayPlayerStats`, `displayTitle`, `displayMainMenu`
+- [X] 2. `createPlayer`, `isPlayerAlive`, `displayPlayerStats`, `displayTitle`, `displayMainMenu`
       → test: invalid menu input, closed input, Quit (until `isPlayerAlive` is written the loop ends immediately)
-- [ ] 3. `healPlayer`, `usePotion`
+- [X] 3. `healPlayer`, `usePotion`
       → test: full health, no potions, healing capped at max health
 - [ ] 4. `itemTypeName`, `addItem`, `displayInventory`
       → test: empty inventory, one item, several
