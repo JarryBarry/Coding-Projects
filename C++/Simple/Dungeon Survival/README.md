@@ -132,7 +132,7 @@ main
 
 Compile, run and try to break the program after each step before moving on. While testing, swap the seed in `main` for a fixed one (`seedRandom(42);`) so a scripted run repeats exactly.
 
-- [ ] 1. `seedRandom`, `rollRange`, `rollChance`
+- [X] 1. `seedRandom`, `rollRange`, `rollChance`
       → test: a temporary loop in `main` printing 20 rolls of `rollRange(1, 6)` and `rollChance(50)`
 - [ ] 2. `createPlayer`, `isPlayerAlive`, `displayPlayerStats`, `displayTitle`, `displayMainMenu`
       → test: invalid menu input, closed input, Quit (until `isPlayerAlive` is written the loop ends immediately)
