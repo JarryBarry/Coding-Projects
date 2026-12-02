@@ -7,7 +7,7 @@
 void visitShop(Player& player);
 // print gold, potion price and potions held
 void displayShop(const Player& player);
-// ask how many, check gold and MAX_POTIONS, confirm, then buy
+// ask how many, check gold and player.maxPotions, confirm, then buy
 void buyPotions(Player& player);
 
 #endif

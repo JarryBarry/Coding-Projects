@@ -30,7 +30,14 @@ int main() {
             case MenuOption::Explore: explore(player, stats); break;
             case MenuOption::ViewStats: displayPlayerStats(player); break;
             case MenuOption::ViewInventory: displayInventory(player); break;
-            case MenuOption::UsePotion: usePotion(player); break;
+            case MenuOption::UsePotion:
+                if (player.potions > 0) {
+                    int amount = readNumber("How many potions to use:", 1, player.potions);
+                    usePotion(player, amount);
+                } else {
+                    usePotion(player, 0);
+                }
+                break;
             case MenuOption::VisitShop: visitShop(player); break;
             case MenuOption::Quit: std::cout << "You leave the dungeon.\n"; break;
             default: std::cout << "How did you get here?\n"; break;

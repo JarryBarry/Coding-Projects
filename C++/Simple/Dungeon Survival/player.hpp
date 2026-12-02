@@ -10,11 +10,11 @@ Player createPlayer(const std::string& name);
 bool isPlayerAlive(const Player& player);
 // add health up to maxHealth; returns how much was actually healed
 int healPlayer(Player& player, int amount);
-// drink one potion; false (with a message) if none left or already at full health
-bool usePotion(Player& player);
-// put an item in the inventory
+// drink the requested number of potions; false if the amount is invalid, none remain, or health is full
+bool usePotion(Player& player, int amount);
+// put an item in the inventory, stacking matching items
 void addItem(Player& player, const Item& item);
-// "Treasure", "Weapon" or "Armour"
+// "Treasure", "Weapon", "Armour" or "Pouch"
 std::string itemTypeName(ItemType type);
 // print health, attack, defence, potions and gold
 void displayPlayerStats(const Player& player);

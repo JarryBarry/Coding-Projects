@@ -62,7 +62,7 @@ main
 │   │   │   │   ├── playerTurn
 │   │   │   │   │   ├── calculateDamage → rollRange
 │   │   │   │   │   ├── applyDamage
-│   │   │   │   │   ├── usePotion → healPlayer
+│   │   │   │   │   ├── usePotion(amount) → healPlayer
 │   │   │   │   │   └── attemptFlee → rollChance
 │   │   │   │   ├── enemyTurn
 │   │   │   │   │   ├── chooseEnemyAction → healthPercent, rollChance
@@ -74,7 +74,7 @@ main
 │   │   └── handleGoldFind → rollRange
 │   ├── View stats → displayPlayerStats
 │   ├── View inventory → displayInventory → itemTypeName
-│   ├── Use potion → usePotion → healPlayer
+│   ├── Use potion → read amount → usePotion(amount) → healPlayer
 │   ├── Shop → visitShop → displayShop, readNumber, buyPotions → readNumber, readYesNo
 │   └── Quit
 └── displayGameSummary
@@ -101,7 +101,9 @@ main
 
 **Combat**: damage = attack − defence ± `DAMAGE_VARIANCE`, never below `MIN_DAMAGE`. Using a potion with none left (or at full health) is `TurnResult::Invalid`: the player chooses again and the enemy doesn't get a free turn. A failed flee uses the turn.
 
-**Exploration**: Enemy 45 %, loot 20 %, healing spring 15 %, gold 15 %, nothing 5 %.
+**Exploration**: Enemy 45 %, loot 20 %, healing spring 15 %, gold 15 %, nothing 5 %. Loot can include Treasure, Weapons, Armour and Pouches. Pouches stack and each pouch adds one potion slot to `player.maxPotions`.
+
+**Potions**: The player may choose how many potions to use at once. Each potion restores `POTION_HEAL_AMOUNT`; healing is capped at max health, and only the requested potions are consumed.
 
 **Difficulty level**: `1 + victories / VICTORIES_PER_LEVEL`.
 
@@ -136,12 +138,12 @@ Compile, run and try to break the program after each step before moving on. Whil
       → test: a temporary loop in `main` printing 20 rolls of `rollRange(1, 6)` and `rollChance(50)`
 - [X] 2. `createPlayer`, `isPlayerAlive`, `displayPlayerStats`, `displayTitle`, `displayMainMenu`
       → test: invalid menu input, closed input, Quit (until `isPlayerAlive` is written the loop ends immediately)
-- [X] 3. `healPlayer`, `usePotion`
-      → test: full health, no potions, healing capped at max health
+- [X] 3. `healPlayer`, `usePotion(player, amount)`
+      → test: full health, no potions, invalid amounts, multiple potions, healing capped at max health
 - [X] 4. `itemTypeName`, `addItem`, `displayInventory`
       → test: empty inventory, one item, several
 - [ ] 5. `displayShop`, `buyPotions`, `visitShop`
-      → test: no gold, exactly enough gold, at `MAX_POTIONS` (give yourself gold in `createPlayer` temporarily)
+      → test: no gold, exactly enough gold, at `player.maxPotions` (give yourself gold and add Pouches temporarily)
 - [ ] 6. `getDifficultyLevel`, `healthPercent`, `randomEnemyType`, `createEnemy`, `isEnemyAlive`
       → test: print an enemy of each type at levels 1, 2 and 5
 - [ ] 7. `calculateDamage`, `applyDamage`

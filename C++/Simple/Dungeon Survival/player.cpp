@@ -33,18 +33,38 @@ int healPlayer([[maybe_unused]] Player& player, [[maybe_unused]] int amount) {
     return amount;
 }
 
-bool usePotion([[maybe_unused]] Player& player) {
-    // check potions left and full health first, then heal POTION_HEAL_AMOUNT
-    if(player.potions < 1){
-        std::cout << "You have no potions left.\n";
-        return false;
-    }else if(player.health == player.maxHealth){
-        std::cout << "You are already at full health this would just be a waste.\n";
+bool usePotion(Player& player, int amount) {
+    // check potions left, requested amount and full health first
+    if (amount < 1) {
+        std::cout << "You must use at least one potion.\n";
         return false;
     }
-    player.potions = player.potions - 1;
-    std::cout << "You've used a potion you have " << player.potions << " left.\n";
-    healPlayer(player, POTION_HEAL_AMOUNT);
+
+    if (player.potions < 1) {
+        std::cout << "You have no potions left.\n";
+        return false;
+    }
+
+    if (amount > player.potions) {
+        std::cout << "You only have " << player.potions
+                  << " potion" << (player.potions == 1 ? "" : "s")
+                  << " left.\n";
+        return false;
+    }
+
+    if (player.health == player.maxHealth) {
+        std::cout << "You are already at full health; using potions would be a waste.\n";
+        return false;
+    }
+
+    player.potions -= amount;
+
+    int actualHealing = healPlayer(player, amount * POTION_HEAL_AMOUNT);
+
+    std::cout << "You used " << amount << " potion"
+              << (amount == 1 ? "" : "s") << " and restored "
+              << actualHealing << " health. You have "
+              << player.potions << " left.\n";
     return true;
 }
 
